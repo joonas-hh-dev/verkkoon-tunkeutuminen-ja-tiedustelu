@@ -20,7 +20,19 @@
     <img src="wifi1.png" alt="WiFi Challenge Lab tehtävä 1" width="700">
 
     <b>What is the MAC of the wifi-IT client?</b>
-  
+
+    <p>Tässä tehtävässä jouduin katsomaan WiFi Challenge Labin vihjeet, joista ensimmäinen oli: Use airodump-ng. Ensimmäiseksi listasin käyttöliittymät konennolla: <code>iw dev</code>. Tulosteesta näkyi, että wlan70 oli monitor-tyyppinen.</p>
+
+    <img src="wifi2.png" alt="WiFi Challenge Lab tehtävä 2 - Käyttöliittymät" width="700">
+    
+    <p>Seuraavaksi ryhdyin kuuntelemaan wlan70:tä. Tulosteessa alkoi näkyä liikennettä, mutta en nähnyt MAC-osoitteita. Tässä kohtaa jouduin kysymään apua ChatGPT:ltä. Vihjeiden avulla kiinnitin huomiota BSSID-sarakkeeseen. Tulosteessa näkyi, että wifi-IT-verkon BSSID oli <code>F0:9F:C2:1A:CA:25</code>.</p>
+
+    <img src="wifi3.png" alt="WiFi Challenge Lab tehtävä 1 - Kuuntelu" width="700">
+    
+    <p>Seuraavaksi kohdistin kuuntelun nimenomaan tuohon BSSID:hen komennolla: <code>sudo airodump-ng --bssid F0:9F:C2:1A:CA:25 --channel 11 wlan70</code>. MAC-osoite löytyi tulosteen alaosasta STATION-sarakkeesta.</p>
+
+    <img src="wifi4.png" alt="WiFi Challenge Lab tehtävä 1 - MAC-osoite" width="700">
+    
     <h2>Lähteet</h2>
     <ul>
     </ul>
