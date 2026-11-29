@@ -44,6 +44,20 @@
     <p>Jouduin turvautumaan tehtävässä <a href="https://medium.com/@jackkelly_21432/day-2-wifi-challenge-lab-1-4-595eadbf3f57">näihin ohjeisiin</a>. Ajoin komentokehotteesse komennon: <code>sudo cat /root/rockyou-top100000.txt | awk '{print "wifi-" $1}' > ~/wifi-rockyou.txt</code>. Sen jälkeen muokkasin ohjeen kyselyä ja ajoin: <code>sudo mdk4 wlan70 p -t F0:9F:C2:6A:88:26 -f /root/wifi-rockyou.txt</code>. Vastaus löytyi sillä.</p>
 
     <img src="wifi6.png" alt="WiFi Challenge Lab tehtävä 4" width="700">
+
+    <b>What is the flag in the hidden AP router behind default credentials?</b>
+
+    <p>Tässä tehtävässä jouduin tukeutumaan <a href="https://wifi-hacking.cavementech.com/wifi-challenge-labs/wifi-challenge-labs-complete-walkthrough/opn">näihin ohjeisiin</a>. Ajoin ensin komentokehotteessa komennon: <code>sudo nano free.conf</code>. Lisäsin siihen ohjeissa näkyvän tekstin:</p>
+
+    <img src="wifi7.png" alt="WiFi Challenge Lab tehtävä 5 - Konffaus" width="700">
+
+    <p>Sen jälkeen ajoin komennon: <code>sudo wpa_supplicant -Dnl80211 -iwlan2 -c /root/free.conf</code>.</p>
+
+    <img src="wifi8.png" alt="WiFi Challenge Lab tehtävä 5 - wpa_supplicant käynnistys" width="700">
+
+    <p>Sitten ajoin: <code>sudo dhclient wlan2 -v</code> ja avasin sivun selaimessa osoitteessa http://192.168.16.1/login.php. Kokeilin kirjautua sisään: <code>admin / admin</code>. Näin flagi löytyi.</p>
+
+    <img src="wifi9.png" alt="WiFi Challenge Lab tehtävä 5 - Kirjautuminen" width="700">
     
     <h2>Lähteet</h2>
     <ul>
