@@ -13,39 +13,35 @@
 
     <p>Asensin Wifi Challenge Lab 2.1:n WMwaren kautta. Asennus sujui ongelmitta. Asentamisen jälkeen käynnistin virtuaalikoneen ja ryhdyin ratkomaan WiFiChallenge Labin tehtäviä.</p>
 
-    <b>What is the contents of the file /root/flag.txt on the VM?</b>
+    <h3>What is the contents of the file /root/flag.txt on the VM?</h3>
 
     <p>Avasin komentokehotteen ja yritin avata root-hakemiston komennolla: <code>cd /root</code> ja lukea siellä olevat tiedostot komennolla: <code>ls -lh</code>. Minulla ei kuitenkaan ollut tarvittavia oikeuksia, joten yritin samaa sudona. Löysin flag.txt-tiedoston. Koitin avata sen komennolla: <code>sudo cat flag.txt</code>. Tiedostoa ei näyttänyt löytyvän, joten lisäsin komentoon hakemistopolun ja sillä onnistuin.</p>
 
     <img src="wifi1.png" alt="WiFi Challenge Lab tehtävä 1" width="700">
 
-    <b>What is the MAC of the wifi-IT client?</b>
+    <h3>What is the MAC of the wifi-IT client?</h3>
 
     <p>Tässä tehtävässä jouduin katsomaan WiFi Challenge Labin vihjeet, joista ensimmäinen oli: Use airodump-ng. Ensimmäiseksi listasin käyttöliittymät konennolla: <code>iw dev</code>. Tulosteesta näkyi, että wlan70 oli monitor-tyyppinen.</p>
 
     <img src="wifi2.png" alt="WiFi Challenge Lab tehtävä 2 - Käyttöliittymät" width="700">
     
-    <p>Seuraavaksi ryhdyin kuuntelemaan wlan70:tä: <code>sudo airodump-ng wlan70</code>. Tulosteessa alkoi näkyä liikennettä, mutta en nähnyt MAC-osoitteita. Tässä kohtaa jouduin kysymään apua ChatGPT:ltä. Vihjeiden avulla kiinnitin huomiota BSSID-sarakkeeseen. Tulosteessa näkyi, että wifi-IT-verkon BSSID oli <code>F0:9F:C2:1A:CA:25</code>.</p>
+    <p>Seuraavaksi ryhdyin kuuntelemaan wlan70:tä: <code>sudo airodump-ng wlan70</code>. Tulosteessa alkoi näkyä liikennettä. Oikea MAC-osoite löytyi STATION-sarakkeesta.</p>
 
     <img src="wifi3.png" alt="WiFi Challenge Lab tehtävä 2 - Kuuntelu" width="700">
-    
-    <p>Seuraavaksi kohdistin kuuntelun nimenomaan tuohon BSSID:hen komennolla: <code>sudo airodump-ng --bssid F0:9F:C2:1A:CA:25 --channel 11 wlan70</code>. MAC-osoite löytyi tulosteen alaosasta STATION-sarakkeesta.</p>
 
-    <img src="wifi4.png" alt="WiFi Challenge Lab tehtävä 2 - MAC-osoite" width="700">
-
-    <b>What is the probe of 78:C1:A7:BF:72:46?</b>
+    <h3>What is the probe of 78:C1:A7:BF:72:46?</h3>
 
     <p>Käytin taas edellisestä tehtävästä tuttua <code>sudo airodump-ng wlan70</code> -komentoa. Tehtävä ratkesi helposti, sillä BSSID:tä vastaava Probe löytyi tulosteen alaosasta.</p>
 
     <img src="wifi5.png" alt="WiFi Challenge Lab tehtävä 3" width="700">
 
-    <b>What is the ESSID of the hidden AP (mac F0:9F:C2:6A:88:26)?</b>
+    <h3>What is the ESSID of the hidden AP (mac F0:9F:C2:6A:88:26)?</h3>
 
     <p>Jouduin turvautumaan tehtävässä <a href="https://medium.com/@jackkelly_21432/day-2-wifi-challenge-lab-1-4-595eadbf3f57">näihin ohjeisiin</a>. Ajoin komentokehotteesse komennon: <code>sudo cat /root/rockyou-top100000.txt | awk '{print "wifi-" $1}' > ~/wifi-rockyou.txt</code>. Sen jälkeen muokkasin ohjeen kyselyä ja ajoin: <code>sudo mdk4 wlan70 p -t F0:9F:C2:6A:88:26 -f /root/wifi-rockyou.txt</code>. Vastaus löytyi sillä.</p>
 
     <img src="wifi6.png" alt="WiFi Challenge Lab tehtävä 4" width="700">
 
-    <b>What is the flag in the hidden AP router behind default credentials?</b>
+    <h3>What is the flag in the hidden AP router behind default credentials?</h3>
 
     <p>Tässä tehtävässä jouduin tukeutumaan <a href="https://wifi-hacking.cavementech.com/wifi-challenge-labs/wifi-challenge-labs-complete-walkthrough/opn">näihin ohjeisiin</a>. Ajoin ensin komentokehotteessa komennon: <code>sudo nano free.conf</code>. Lisäsin siihen ohjeissa näkyvän tekstin:</p>
 
