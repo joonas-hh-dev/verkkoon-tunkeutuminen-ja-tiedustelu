@@ -54,6 +54,36 @@
     <p>Sitten ajoin: <code>sudo dhclient wlan2 -v</code> ja avasin sivun selaimessa osoitteessa http://192.168.16.1/login.php. Kokeilin kirjautua sisään: <code>admin / admin</code>. Näin flagi löytyi.</p>
 
     <img src="wifi9.png" alt="WiFi Challenge Lab tehtävä 5 - Kirjautuminen" width="700">
+
+    <h3>What is the flag on the AP router of the wifi-guest network?</h3>
+
+    <p>Tässä tehtävässä käytin jälleen <a href="https://wifi-hacking.cavementech.com/wifi-challenge-labs/wifi-challenge-labs-complete-walkthrough/opn">näitä ohjeita</a>. Loin uuden conffitiedoston:</p>
+
+    <img src="wifi10.png" alt="WiFi Challenge Lab tehtävä 6 - Konffaus" width="700">
+
+    <p>Sen jälkeen ajoin: <code>sudo wpa_supplicant -Dnl80211 -iwlan2 -c open.conf</code> ja toisessa komentokehotteen ikkunassa: <code>dhclient -v wlan2</code>. Sen jälkeen kokeilin selaimessa <code>http://192.168.10.1</code> ja pääsin kirjautumissivulle.</p>
+
+    <img src="wifi11.png" alt="WiFi Challenge Lab tehtävä 6 - Kirjautuminen" width="700">
+
+    <p>Jotta pääsin kirjautumisen ohi, minun piti selvittää verkkoon kirjautuneen koneen MAC-osoite. Käynnistin wifi0-verkon monitoroinnin komennolla: <code>sudo airmon-ng start wlan0</code> ja tulostin liikenteen: <code>sudo airodump-ng wlan0mon</code>. Näin sain selville verkkoon kirjautuneen koneen MAC-osoitteen.</p>
+
+    <img src="wifi12.png" alt="WiFi Challenge Lab tehtävä 6 - Liikennettä" width="700">
+
+    <p>Kun tiesin MAC-osoitteen, pysäytin Network Managerin, ajoin wlan2:n linkin alas, vaihdoin oman koneeni MAC-osoitteen ja käynnistin wlan2:n linkin uudelleen.</p>
+
+    <img src="wifi13.png" alt="WiFi Challenge Lab tehtävä 6 - MAC-osoitteen muuttaminen" width="700">
+
+    <p>Kun MAC-osoite oli vaihdettu, ajoin uudelleen komennon: <code>sudo dhclient -v wlan2</code>. Tämän jälkeen avasin selaimessa osoitteen <code>https://192.168.10.1/login.php</code> ja pääsin reitittimen kirjautumissivulle.</p>
+
+    <img src="wifi14.png" alt="WiFi Challenge Lab tehtävä 6 - Router Configuration login" width="700">
+
+    <p>Ryhdyin tallentamaan liikennettä: <code>sudo airodump-ng wlan0mon --manufacturer --wps --band abg -c 6 -w scan1.cap</code> ja annoin tallennuksen pyöriä hyvän aikaa, jotta saan varmasti tarvittavat tiedot talteen. Sen jälkeen avasin tallenteen Wiresharkissa ja suodatin HTTP-protokollan perusteella. Rupesin selaamaan paketteja ja ennen pitkää löytyi yksi, jossa oli HTML-lomakedataa. Sieltä löysin kirjautumiseen tarvittavan käyttäjätunnuksen ja salasanan.</p>
+
+    <img src="wifi15.png" alt="WiFi Challenge Lab tehtävä 6 - Wireshark" width="700">
+
+    <p>Sen jälkeen kirjauduin selaimessa ja löysin flagin.</p>
+
+     <img src="wifi16.png" alt="WiFi Challenge Lab tehtävä 6 - Flagi" width="700">
     
     <h2>Lähteet</h2>
     <ul>
