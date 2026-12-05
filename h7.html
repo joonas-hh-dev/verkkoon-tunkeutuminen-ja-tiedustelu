@@ -125,6 +125,8 @@ sudo airodump-ng wlan70</code></pre>
 
 <pre><code>sudo cat /root/rockyou-top100000.txt | awk '{print "wifi-" $1}' &gt; ~/wifi-rockyou.txt</code></pre>
 
+<pre><code>iwconfig wlan0mon channel 11</code></pre>
+
 <p>Selvitä ESSID sanalistan avulla.</p>
 
 <pre><code>sudo mdk4 wlan70 p -t F0:9F:C2:6A:88:26 -f /root/wifi-rockyou.txt</code></pre>
