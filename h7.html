@@ -167,7 +167,7 @@ sudo airodump-ng wlan0mon</code></pre>
 
 <pre><code>sudo systemctl stop NetworkManager
 sudo ip link set wlan2 down
-sudo ip link set wlan2 address &lt;MAC&gt;
+sudo macchanger -m <MAC ADDRESS> wlan2
 sudo ip link set wlan2 up
 sudo dhclient -v wlan2</code></pre>
 
