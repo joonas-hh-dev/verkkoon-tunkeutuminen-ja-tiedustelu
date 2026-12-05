@@ -171,11 +171,11 @@ sudo airodump-ng wlan0mon</code></pre>
 
 <pre><code>sudo systemctl stop NetworkManager
 sudo ip link set wlan2 down
-sudo macchanger -m <MAC ADDRESS> wlan2
+sudo macchanger -m 00:11:22:33:44:55 wlan2
 sudo ip link set wlan2 up
 sudo dhclient -v wlan2</code></pre>
 
-<p>Korvaa <code><MAC ADDRESS></MAC></code> halutulla MAC-osoitteella.</p>
+<p>Korvaa <code>00:11:22:33:44:55</code> halutulla MAC-osoitteella.</p>
 
 <p><strong>Jos pitää tallentaa verkkoliikennettä</strong></p>
 
