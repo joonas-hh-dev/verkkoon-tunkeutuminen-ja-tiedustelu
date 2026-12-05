@@ -153,12 +153,14 @@ sudo airodump-ng wlan70</code></pre>
 
 <pre><code>sudo nano open.conf</code></pre>
 
+<pre><code>network={ssid="$ESSID" key_mgmt=NONE}</code></pre>
+
+<p>Jos kyseessä on salattu verkko, lisää edelliseen myös scan_ssid=1.</p>
+
 <p>Yhdistä verkkoon ja hae IP-osoite toisessa terminaalissa.</p>
 
 <pre><code>sudo wpa_supplicant -Dnl80211 -iwlan2 -c open.conf
 dhclient -v wlan2</code></pre>
-
-<p>Avaa <code>http://192.168.10.1</code>.</p>
 
 <p><strong>Jos pitää käynnistää monitorointitila</strong></p>
 
@@ -173,7 +175,7 @@ sudo macchanger -m <MAC ADDRESS> wlan2
 sudo ip link set wlan2 up
 sudo dhclient -v wlan2</code></pre>
 
-<p>Korvaa <code>&lt;MAC&gt;</code> halutulla MAC-osoitteella.</p>
+<p>Korvaa <code><MAC ADDRESS></MAC></code> halutulla MAC-osoitteella.</p>
 
 <p><strong>Jos pitää tallentaa verkkoliikennettä</strong></p>
 
@@ -186,7 +188,6 @@ sudo dhclient -v wlan2</code></pre>
     <li>Käytä näyttösuodatinta <code>http</code>.</li>
     <li>Etsi HTML-lomakedataa sisältävä paketti.</li>
     <li>Tarkastele lomakkeen käyttäjätunnusta ja salasanaa.</li>
-    <li>Avaa <code>https://192.168.10.1/login.php</code>.</li>
 </ol>
 
 <p><a href="index.html">Takaisin etusivulle</a></p>
