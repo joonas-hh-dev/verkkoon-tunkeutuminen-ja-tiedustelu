@@ -97,6 +97,37 @@
     <li>Tutki tulosta.</li>
 </ol>
 
+<h3>NFC ja RFID</h3>
+
+<p><strong>APDU = älykortin ja lukijan välinen komentoviesti.</strong></p>
+
+<p><strong>Komennon rakenne:</strong></p>
+<pre><code>CLA INS P1 P2 Lc Data Le</code></pre>
+
+<table>
+    <tr><th>Kenttä</th><th>Merkitys</th></tr>
+    <tr><td>CLA</td><td>Komennon luokka</td></tr>
+    <tr><td>INS</td><td>Suoritettava komento</td></tr>
+    <tr><td>P1, P2</td><td>Parametrit</td></tr>
+    <tr><td>Lc</td><td>Lähetettävän datan pituus</td></tr>
+    <tr><td>Data</td><td>Lähetettävä tieto</td></tr>
+    <tr><td>Le</td><td>Odotettu vastauspituus</td></tr>
+</table>
+
+<p><strong>Yleisiä INS-arvoja:</strong></p>
+<ul>
+    <li><code>A4</code> – SELECT</li>
+    <li><code>B0</code> – READ BINARY</li>
+    <li><code>20</code> – VERIFY (PIN)</li>
+</ul>
+
+<p><strong>Vastauskoodit:</strong></p>
+<ul>
+    <li><code>90 00</code> – Onnistui</li>
+    <li><code>6A 82</code> – Kohdetta ei löytynyt</li>
+    <li><code>69 82</code> – Käyttöoikeus ei riitä</li>
+</ul>
+
 <h3>h5 Labratakki</h3>
 
 <p><strong>Verkkoliikenteen tallentaminen:</strong></p>
