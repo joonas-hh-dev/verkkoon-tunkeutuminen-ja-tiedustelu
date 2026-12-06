@@ -244,6 +244,15 @@ sudo dhclient -v wlan2</code></pre>
 
 <p>Yhdistä WEP-verkkoon.</p>
 
+<h2>a) Analysoi signaali</h2>
+
+<p>Koska en pystynyt itse nauhoittamaan signaalia, hain <a href="https://github.karllohner.com/SDR/Decoding/Example_2019-01-24/g001_433.92M_250k.complex16u">täältä</a> esimerkkitallenteen. Aiemmista harjoituksista poiketen tiedosto oli complex16u eikä complex16s-muodossa. Avasin tiedoston URH:issa ja signaali näytti järkevältä, joten oletin, että se kelpaa analysoitavaksi. Tiedoston keskitaajuus oli 433.92 MHz ja näytteenottotaajuus 250k eli 250 000 näytettä sekunnissa.</p>
+    
+<p>Valitsin aluksi Autodetect parameters. Modulaatioksi valikoitu ASK ja samples/symbol-arvoksi 200. Valitsin pari pulssia ja tarkistin pitääkö luku 200 paikkansa. Huomasin, että todellinen arvo vaikuttaisi olevan lähempänä 245:ttä. Siispä muutin samples/symbol-arvon. Yhden pulssin kesto oli 245 mikrosekuntia. Tarkastelin myös raakabittejä ja ne näyttivät mielestäni järkeviltä. Huomasin, että raakabiteissä 1 vastasi pulssia ja 0 taukoa. Tämän tiedon pohjalta siirryin Analysis-välilehdelle.</p>
+
+<p>Valitsin View data as: Hex ja Decoding: Non Return to Zero (NRZ). Sen jälkeen klikkasin Analyze Protocol. Automaattinen analyysi näytti 0 decoding erroria. Kokeilin myös muita dekoodauksia, mutta ne tuottivat järjestäen enemmän decoding erroreita. Signaali myös toistui samanlaisena, mikä tuki johtopäätöstä siitä, että dekoodaus NRZ:lla oli onnistunut.</p>
+
+
 <p><a href="index.html">Takaisin etusivulle</a></p>
 
 </body>
