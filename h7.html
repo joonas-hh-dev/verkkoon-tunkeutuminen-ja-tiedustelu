@@ -156,7 +156,7 @@
     <tr>
         <td>ICMP Spoofing</td>
         <td>IP Source ja Ethernet Source</td>
-        <td><code>icmp.type == 0</code></td>
+        <td><code>icmp.type == 0 && eth.src == ae:09:be:40:71:53</code></td>
     </tr>
     <tr>
         <td>TCP SYN-Flood</td>
@@ -164,6 +164,8 @@
         <td><code>tcp.flags.syn == 1 &amp;&amp; tcp.flags.ack == 0</code></td>
     </tr>
 </table>
+
+<pre><code>ip link show</code></pre>
 
 <h3>h6 Wifi</h3>
 
